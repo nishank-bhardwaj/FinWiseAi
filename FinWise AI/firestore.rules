@@ -1,0 +1,343 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users/{userId}
+//   Document ID: Firebase Auth UID (1..128 chars, [a-zA-Z0-9_-])
+//   Fields:
+//     - uid: string (required, immutable, == userId)
+//     - name: string (required, 1..80 chars)
+//     - email: string (required, 3..120 chars, PII - owner get only)
+//     - currency: string (required, 'INR' | 'USD')
+//     - monthlyIncome: number (required, 0..100000000)
+//     - irregularAllowance: number (required, 0..100000000)
+//     - currentSavings: number (required, 0..1000000000)
+//     - emergencyGoalMonths: int (required, 1..12)
+//     - monthlySavingsTarget: number (required, 0..100000000)
+//     - emergencyFundAmount: number (optional, 0..1000000000)
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedAt: timestamp (required, == request.time on write)
+//
+// Collection: users/{userId}/expenses/{expenseId}
+//   Fields:
+//     - ownerId: string (required, immutable, == userId)
+//     - title: string (required, 1..100 chars)
+//     - amount: number (required, > 0 && <= 100000000)
+//     - category: string (required, 'Essentials' | 'Subscriptions' | 'Academics' | 'Lifestyle' | 'EMI')
+//     - isRecurring: bool (required)
+//     - date: string (required, 1..20 chars)
+//     - active: bool (required)
+//     - expenseType: string (optional, 'fixed' | 'variable' | 'subscription' | 'emi')
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedAt: timestamp (required, == request.time on write)
+//
+// Collection: users/{userId}/simulations/{simulationId} (append/delete only)
+//   Fields:
+//     - ownerId: string (required, immutable, == userId)
+//     - savedAtLabel: string (required, 1..40 chars)
+//     - scenarioTitle: string (required, 1..100 chars)
+//     - scenarioType: string (required, 'emi' | 'one_time' | 'subscription')
+//     - totalCost: number (required, 0..100000000)
+//     - downPayment: number (required, 0..100000000)
+//     - tenureMonths: int (required, 1..36)
+//     - annualInterestRate: number (required, 0..60)
+//     - startMonth: int (required, 0..11)
+//     - healthScore: number (required, 0..100)
+//     - minBalance: number (required)
+//     - monthlyOutflow: number (required, >= 0)
+//     - aiVerdict: string (optional, 'Recommended' | 'Proceed with Caution' | 'Delay Purchase' | '')
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//
+// Collection: users/{userId}/incomeSources/{sourceId}
+//   Fields:
+//     - ownerId: string (required, immutable, == userId)
+//     - name: string (required, 1..100 chars)
+//     - amount: number (required, 0..100000000)
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedAt: timestamp (required, == request.time on write)
+//
+// Collection: users/{userId}/loans/{loanId}
+//   Fields:
+//     - ownerId: string (required, immutable, == userId)
+//     - name: string (required, 1..100 chars)
+//     - principal: number (required, > 0 && <= 1000000000)
+//     - annualInterestRate: number (required, 0..60)
+//     - tenureMonths: int (required, 1..480)
+//     - active: bool (required)
+//     - createdAt: timestamp (required, immutable, == request.time on create)
+//     - updatedAt: timestamp (required, == request.time on write)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    // Note: email_verified intentionally relaxed so newly signed-up Email/Password
+    // users can persist immediately while maintaining strict UID ownership.
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Domain validators (enforced on both create and update)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'currency', 'monthlyIncome',
+          'irregularAllowance', 'currentSavings', 'emergencyGoalMonths',
+          'monthlySavingsTarget', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'currency', 'monthlyIncome',
+          'irregularAllowance', 'currentSavings', 'emergencyGoalMonths',
+          'monthlySavingsTarget', 'emergencyFundAmount', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.currency in ['INR', 'USD']
+        && data.monthlyIncome is number && data.monthlyIncome >= 0 && data.monthlyIncome <= 100000000
+        && data.irregularAllowance is number && data.irregularAllowance >= 0 && data.irregularAllowance <= 100000000
+        && data.currentSavings is number && data.currentSavings >= 0 && data.currentSavings <= 1000000000
+        && data.emergencyGoalMonths is int && data.emergencyGoalMonths >= 1 && data.emergencyGoalMonths <= 12
+        && data.monthlySavingsTarget is number && data.monthlySavingsTarget >= 0 && data.monthlySavingsTarget <= 100000000
+        && (!('emergencyFundAmount' in data)
+          || (data.emergencyFundAmount is number && data.emergencyFundAmount >= 0 && data.emergencyFundAmount <= 1000000000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExpense(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'amount', 'category', 'isRecurring',
+          'date', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'amount', 'category', 'isRecurring',
+          'date', 'active', 'expenseType', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.amount is number && data.amount > 0 && data.amount <= 100000000
+        && data.category in ['Essentials', 'Subscriptions', 'Academics', 'Lifestyle', 'EMI']
+        && data.isRecurring is bool
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 20
+        && data.active is bool
+        && (!('expenseType' in data)
+          || (data.expenseType is string && data.expenseType in ['fixed', 'variable', 'subscription', 'emi']))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedSimulation(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'savedAtLabel', 'scenarioTitle', 'scenarioType',
+          'totalCost', 'downPayment', 'tenureMonths', 'annualInterestRate',
+          'startMonth', 'healthScore', 'minBalance', 'monthlyOutflow', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'savedAtLabel', 'scenarioTitle', 'scenarioType',
+          'totalCost', 'downPayment', 'tenureMonths', 'annualInterestRate',
+          'startMonth', 'healthScore', 'minBalance', 'monthlyOutflow', 'aiVerdict', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.savedAtLabel is string && data.savedAtLabel.size() >= 1 && data.savedAtLabel.size() <= 40
+        && data.scenarioTitle is string && data.scenarioTitle.size() >= 1 && data.scenarioTitle.size() <= 100
+        && data.scenarioType in ['emi', 'one_time', 'subscription']
+        && data.totalCost is number && data.totalCost >= 0 && data.totalCost <= 100000000
+        && data.downPayment is number && data.downPayment >= 0 && data.downPayment <= 100000000
+        && data.tenureMonths is int && data.tenureMonths >= 1 && data.tenureMonths <= 36
+        && data.annualInterestRate is number && data.annualInterestRate >= 0 && data.annualInterestRate <= 60
+        && data.startMonth is int && data.startMonth >= 0 && data.startMonth <= 11
+        && data.healthScore is number && data.healthScore >= 0 && data.healthScore <= 100
+        && data.minBalance is number
+        && data.monthlyOutflow is number && data.monthlyOutflow >= 0
+        && (!('aiVerdict' in data) || data.aiVerdict in ['Recommended', 'Proceed with Caution', 'Delay Purchase', ''])
+        && data.createdAt is timestamp;
+    }
+
+    function isValidIncomeSource(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'amount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'amount', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.amount is number && data.amount >= 0 && data.amount <= 100000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLoan(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'principal', 'annualInterestRate',
+          'tenureMonths', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'principal', 'annualInterestRate',
+          'tenureMonths', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.principal is number && data.principal > 0 && data.principal <= 1000000000
+        && data.annualInterestRate is number && data.annualInterestRate >= 0 && data.annualInterestRate <= 60
+        && data.tenureMonths is int && data.tenureMonths >= 1 && data.tenureMonths <= 480
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'email', 'currency', 'monthlyIncome',
+          'irregularAllowance', 'currentSavings', 'emergencyGoalMonths',
+          'monthlySavingsTarget', 'emergencyFundAmount', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      match /expenses/{expenseId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(expenseId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && isValidExpense(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && isValidExpense(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'amount', 'category', 'isRecurring', 'date', 'active', 'expenseType', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(expenseId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+
+      match /simulations/{simulationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(simulationId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(simulationId)
+          && isValidSavedSimulation(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(simulationId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+
+      match /incomeSources/{sourceId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(sourceId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(sourceId)
+          && isValidIncomeSource(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(sourceId)
+          && isValidIncomeSource(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'amount', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(sourceId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+
+      match /loans/{loanId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(loanId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(loanId)
+          && isValidLoan(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(loanId)
+          && isValidLoan(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'principal', 'annualInterestRate', 'tenureMonths', 'active', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(loanId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+    }
+  }
+}

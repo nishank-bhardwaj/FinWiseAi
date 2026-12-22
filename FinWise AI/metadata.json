@@ -1,0 +1,6 @@
+{
+  "name": "FinWise AI",
+  "description": "3D AI-powered financial decision and financial health companion that simulates future cash flow, EMI commitments, and spending trade-offs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

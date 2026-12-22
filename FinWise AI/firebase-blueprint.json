@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "Authenticated user's financial baseline profile and private preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "monthlyIncome": {
+          "type": "number"
+        },
+        "irregularAllowance": {
+          "type": "number"
+        },
+        "currentSavings": {
+          "type": "number"
+        },
+        "emergencyFundAmount": {
+          "type": "number"
+        },
+        "emergencyGoalMonths": {
+          "type": "integer"
+        },
+        "monthlySavingsTarget": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "currency",
+        "monthlyIncome",
+        "irregularAllowance",
+        "currentSavings",
+        "emergencyGoalMonths",
+        "monthlySavingsTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpenseDoc": {
+      "title": "ExpenseDoc",
+      "description": "A daily expense or recurring subscription logged by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Essentials", "Subscriptions", "Academics", "Lifestyle", "EMI"]
+        },
+        "isRecurring": {
+          "type": "boolean"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "expenseType": {
+          "type": "string",
+          "enum": ["fixed", "variable", "subscription", "emi"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "amount",
+        "category",
+        "isRecurring",
+        "date",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedSimulationDoc": {
+      "title": "SavedSimulationDoc",
+      "description": "Bookmarked scenario simulation snapshot owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "scenarioTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "scenarioType": {
+          "type": "string",
+          "enum": ["emi", "one_time", "subscription"]
+        },
+        "totalCost": {
+          "type": "number"
+        },
+        "downPayment": {
+          "type": "number"
+        },
+        "tenureMonths": {
+          "type": "integer"
+        },
+        "annualInterestRate": {
+          "type": "number"
+        },
+        "startMonth": {
+          "type": "integer"
+        },
+        "healthScore": {
+          "type": "number"
+        },
+        "minBalance": {
+          "type": "number"
+        },
+        "monthlyOutflow": {
+          "type": "number"
+        },
+        "aiVerdict": {
+          "type": "string",
+          "enum": ["Recommended", "Proceed with Caution", "Delay Purchase", ""]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "savedAtLabel",
+        "scenarioTitle",
+        "scenarioType",
+        "totalCost",
+        "downPayment",
+        "tenureMonths",
+        "annualInterestRate",
+        "startMonth",
+        "healthScore",
+        "minBalance",
+        "monthlyOutflow",
+        "createdAt"
+      ]
+    },
+    "IncomeSourceDoc": {
+      "title": "IncomeSourceDoc",
+      "description": "A monthly income source belonging to a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "amount", "createdAt", "updatedAt"]
+    },
+    "LoanDoc": {
+      "title": "LoanDoc",
+      "description": "An existing loan or EMI commitment owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "principal": {
+          "type": "number"
+        },
+        "annualInterestRate": {
+          "type": "number"
+        },
+        "tenureMonths": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "principal",
+        "annualInterestRate",
+        "tenureMonths",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Private user financial baseline profile and settings."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseDoc" },
+      "description": "User's categorized daily expenses and recurring subscriptions."
+    },
+    "/users/{userId}/incomeSources/{sourceId}": {
+      "schema": { "$ref": "#/entities/IncomeSourceDoc" },
+      "description": "User's monthly income sources."
+    },
+    "/users/{userId}/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/LoanDoc" },
+      "description": "User's existing loans and EMI obligations."
+    },
+    "/users/{userId}/simulations/{simulationId}": {
+      "schema": { "$ref": "#/entities/SavedSimulationDoc" },
+      "description": "User's saved scenario simulation snapshots."
+    }
+  }
+}

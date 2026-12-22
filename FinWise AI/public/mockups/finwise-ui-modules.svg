@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1700" viewBox="0 0 2240 1700" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0D1728"/>
+      <stop offset="1" stop-color="#080D17"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#34D399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#34D399" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#047857" stop-opacity=".45"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <style>
+      .title{font:600 24px 'Segoe UI',Arial,sans-serif;fill:#F8FAFC}
+      .nav{font:500 13px 'Segoe UI',Arial,sans-serif;fill:#AAB6C8}
+      .small{font:500 12px 'Segoe UI',Arial,sans-serif;fill:#96A4B8}
+      .label{font:600 13px 'Segoe UI',Arial,sans-serif;fill:#E2E8F0}
+      .value{font:600 21px 'Segoe UI',Arial,sans-serif;fill:#F8FAFC}
+      .mono{font:600 15px 'Consolas',monospace;fill:#F8FAFC}
+      .cardtitle{font:600 18px 'Segoe UI',Arial,sans-serif;fill:#ECFDF5}
+      .panel{fill:#0C1422;stroke:#FFFFFF;stroke-opacity:.12}
+      .muted{fill:#526176}
+      .line{stroke:#FFFFFF;stroke-opacity:.09}
+    </style>
+    <g id="shell">
+      <rect width="1060" height="490" rx="18" fill="url(#bg)" stroke="#334155"/>
+      <path d="M1 60H1059" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="28" y="38" class="title">FinWise AI</text>
+      <text x="250" y="36" class="nav">Expenses &amp; Subs</text>
+      <text x="390" y="36" class="nav">Compare Options</text>
+      <text x="544" y="36" class="nav">AI Advisor</text>
+      <text x="662" y="36" class="nav">Profile &amp; History</text>
+      <rect x="869" y="16" width="160" height="32" rx="8" fill="#34D399"/>
+      <text x="888" y="37" style="font:600 12px 'Segoe UI',Arial,sans-serif;fill:#06251B">Analyze Decision</text>
+      <circle cx="950" cy="210" r="115" fill="#10B981" opacity=".06" filter="url(#glow)"/>
+      <path d="M70 400H1010M120 370H960M180 340H900" stroke="#60A5FA" stroke-opacity=".12"/>
+      <circle cx="90" cy="100" r="1.5" fill="#CBD5E1" opacity=".7"/>
+      <circle cx="750" cy="90" r="1.2" fill="#CBD5E1" opacity=".55"/>
+      <circle cx="1000" cy="285" r="1.5" fill="#CBD5E1" opacity=".55"/>
+    </g>
+    <g id="field">
+      <rect x="0" y="0" width="328" height="74" rx="11" fill="#09111E" stroke="#FFFFFF" stroke-opacity=".1"/>
+    </g>
+  </defs>
+
+  <rect width="2240" height="1700" fill="#070B12"/>
+  <text x="46" y="45" style="font:700 28px 'Segoe UI',Arial,sans-serif;fill:#F8FAFC">FinWise AI · UI module concepts</text>
+  <text x="46" y="70" style="font:400 14px 'Segoe UI',Arial,sans-serif;fill:#94A3B8">A visual overview inspired by the current dark observatory interface</text>
+
+  <!-- Dashboard -->
+  <g transform="translate(40 95)">
+    <use href="#shell"/>
+    <text x="25" y="91" class="small">FINANCIAL HEALTH</text>
+    <rect x="24" y="104" width="185" height="65" rx="12" class="panel"/>
+    <text x="40" y="129" class="small">Health index</text>
+    <text x="40" y="155" class="value">82<tspan fill="#64748B" font-size="13"> / 100</tspan></text>
+    <rect x="224" y="104" width="185" height="65" rx="12" class="panel"/>
+    <text x="240" y="129" class="small">Savings rate</text>
+    <text x="240" y="155" class="value">24.8%</text>
+    <rect x="424" y="104" width="185" height="65" rx="12" class="panel"/>
+    <text x="440" y="129" class="small">Emergency runway</text>
+    <text x="440" y="155" class="value">5.6 mo</text>
+    <text x="388" y="214" text-anchor="middle" class="small">12-MONTH CASH-FLOW OBSERVATORY</text>
+    <ellipse cx="550" cy="370" rx="340" ry="38" fill="#0EA5E9" opacity=".08"/>
+    <path d="M220 359L265 345L310 359L265 373Z" fill="#155E75" opacity=".65"/>
+    <path d="M265 345V376L220 363V359Z" fill="#0E7490" opacity=".65"/>
+    <path d="M265 345V376L310 363V359Z" fill="#164E63" opacity=".65"/>
+    <path d="M380 327L425 313L470 327L425 341Z" fill="#047857"/>
+    <path d="M425 313V378L380 364V327Z" fill="#059669"/>
+    <path d="M425 313V378L470 364V327Z" fill="url(#pillar)"/>
+    <path d="M540 300L585 286L630 300L585 314Z" fill="#047857"/>
+    <path d="M585 286V378L540 364V300Z" fill="#059669"/>
+    <path d="M585 286V378L630 364V300Z" fill="url(#pillar)"/>
+    <path d="M700 340L745 326L790 340L745 354Z" fill="#1D4ED8" opacity=".8"/>
+    <path d="M745 326V378L700 364V340Z" fill="#2563EB" opacity=".8"/>
+    <path d="M745 326V378L790 364V340Z" fill="#1E40AF" opacity=".8"/>
+    <text x="265" y="396" text-anchor="middle" class="small">BASELINE</text>
+    <text x="425" y="396" text-anchor="middle" class="small">SAVINGS</text>
+    <text x="585" y="396" text-anchor="middle" class="small">BUFFER</text>
+    <text x="745" y="396" text-anchor="middle" class="small">PURCHASE</text>
+    <rect x="278" y="426" width="504" height="43" rx="12" fill="#0C1422" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="300" y="452" class="small">SCENARIO</text>
+    <text x="374" y="452" class="label">New laptop · ₹84,000</text>
+    <rect x="644" y="437" width="116" height="22" rx="6" fill="#1F2937"/>
+    <text x="664" y="452" class="small">Save snapshot</text>
+    <text x="27" y="473" class="cardtitle">01  Dashboard / Observatory</text>
+  </g>
+
+  <!-- Expenses -->
+  <g transform="translate(1140 95)">
+    <use href="#shell"/>
+    <rect x="480" y="60" width="580" height="430" rx="14" fill="#0D1625" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="508" y="94" class="title" font-size="20">Expenses &amp; Subscriptions</text>
+    <text x="508" y="116" class="small">Manage recurring bills and simulate their cash-flow impact.</text>
+    <rect x="508" y="133" width="524" height="65" rx="10" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text x="524" y="158" class="small">Recurring subscriptions load</text>
+    <text x="930" y="158" text-anchor="end" class="mono">₹2,450/mo</text>
+    <rect x="524" y="174" width="484" height="5" rx="3" fill="#263448"/>
+    <rect x="524" y="174" width="154" height="5" rx="3" fill="#38BDF8"/>
+    <text x="524" y="191" style="font:400 10px 'Segoe UI',Arial,sans-serif;fill:#8292A7">12% of monthly income</text>
+    <text x="508" y="224" class="label">Log expense or subscription</text>
+    <rect x="508" y="236" width="255" height="34" rx="7" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="520" y="258" class="small">e.g. Music subscription</text>
+    <rect x="772" y="236" width="130" height="34" rx="7" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="784" y="258" class="small">₹ Amount</text>
+    <rect x="911" y="236" width="120" height="34" rx="7" fill="#34D399"/>
+    <text x="944" y="258" style="font:600 12px 'Segoe UI',Arial,sans-serif;fill:#06251B">＋ Add</text>
+    <text x="508" y="298" class="small">All</text><text x="552" y="298" class="small">Subscriptions</text><text x="650" y="298" class="small">Essentials</text><text x="735" y="298" class="small">Academics</text>
+    <path d="M508 311H1032" class="line"/>
+    <circle cx="520" cy="337" r="7" fill="#34D399"/>
+    <text x="540" y="341" class="label">Spotify Premium</text><text x="540" y="359" class="small">Subscriptions · Recurring monthly</text><text x="960" y="347" text-anchor="end" class="mono">₹119</text>
+    <path d="M508 373H1032" class="line"/>
+    <circle cx="520" cy="397" r="7" fill="#34D399"/>
+    <text x="540" y="401" class="label">Cloud storage</text><text x="540" y="419" class="small">Subscriptions · Recurring monthly</text><text x="960" y="407" text-anchor="end" class="mono">₹149</text>
+    <path d="M508 433H1032" class="line"/>
+    <circle cx="520" cy="457" r="7" fill="#34D399"/>
+    <text x="540" y="461" class="label">Campus meals</text><text x="540" y="479" class="small">Essentials · Recurring monthly</text><text x="960" y="467" text-anchor="end" class="mono">₹3,200</text>
+    <text x="27" y="473" class="cardtitle">02  Expenses &amp; Subscriptions</text>
+  </g>
+
+  <!-- Simulator -->
+  <g transform="translate(40 625)">
+    <use href="#shell"/>
+    <rect x="480" y="60" width="580" height="430" rx="14" fill="#0D1625" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="508" y="94" class="title" font-size="20">Compare Options</text>
+    <text x="508" y="116" class="small">Funding strategies for “New laptop”</text>
+    <rect x="508" y="138" width="524" height="94" rx="11" fill="#0E201F" stroke="#34D399" stroke-opacity=".45"/>
+    <text x="526" y="163" class="label">Balanced EMI</text>
+    <text x="526" y="183" class="small">Best balance · Active plan</text>
+    <rect x="903" y="150" width="110" height="27" rx="6" fill="#FFFFFF" fill-opacity=".09"/>
+    <text x="919" y="168" class="small">Preview 3D ↗</text>
+    <path d="M526 195H1014" class="line"/>
+    <text x="526" y="215" class="small">Upfront / monthly</text><text x="665" y="215" class="small">Interest</text><text x="818" y="215" class="small">Health index</text>
+    <text x="526" y="231" class="mono" font-size="13">₹20k / ₹5.8k</text><text x="665" y="231" class="mono" font-size="13" fill="#FCD34D">₹5.6k</text><text x="818" y="231" class="mono" font-size="13">82 / 100</text>
+    <rect x="508" y="245" width="524" height="92" rx="11" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="526" y="270" class="label">Pay upfront</text><text x="526" y="290" class="small">No interest · Larger immediate savings impact</text>
+    <path d="M526 302H1014" class="line"/>
+    <text x="526" y="324" class="small">Upfront / monthly</text><text x="665" y="324" class="small">Interest</text><text x="818" y="324" class="small">Health index</text>
+    <text x="526" y="333" class="mono" font-size="13">₹84k / ₹0</text><text x="665" y="333" class="mono" font-size="13" fill="#6EE7B7">₹0</text><text x="818" y="333" class="mono" font-size="13">74 / 100</text>
+    <rect x="508" y="350" width="524" height="92" rx="11" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="526" y="375" class="label">Low down payment</text><text x="526" y="395" class="small">Keep more cash now · Higher total interest</text>
+    <path d="M526 407H1014" class="line"/>
+    <text x="526" y="429" class="small">Upfront / monthly</text><text x="665" y="429" class="small">Interest</text><text x="818" y="429" class="small">Health index</text>
+    <text x="526" y="438" class="mono" font-size="13">₹8k / ₹7.1k</text><text x="665" y="438" class="mono" font-size="13" fill="#FCD34D">₹8.2k</text><text x="818" y="438" class="mono" font-size="13">77 / 100</text>
+    <text x="27" y="473" class="cardtitle">03  Decision Simulator / Compare</text>
+  </g>
+
+  <!-- Advisor -->
+  <g transform="translate(1140 625)">
+    <use href="#shell"/>
+    <rect x="480" y="60" width="580" height="430" rx="14" fill="#0D1625" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="508" y="94" class="title" font-size="20">AI Advisor</text>
+    <text x="508" y="116" class="small">Active scenario · New laptop</text>
+    <rect x="900" y="76" width="132" height="31" rx="8" fill="#34D399"/>
+    <text x="922" y="97" style="font:600 12px 'Segoe UI',Arial,sans-serif;fill:#06251B">✦ Run AI Review</text>
+    <rect x="508" y="132" width="524" height="121" rx="11" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="528" y="158" style="font:600 13px 'Segoe UI',Arial,sans-serif;fill:#6EE7B7">Proceed with Caution</text>
+    <text x="528" y="183" class="label">Protect your buffer before upgrading</text>
+    <text x="528" y="204" class="small">The EMI fits your monthly plan, but your emergency</text>
+    <text x="528" y="222" class="small">runway falls below the 6-month target.</text>
+    <text x="528" y="241" style="font:400 10px 'Segoe UI',Arial,sans-serif;fill:#64748B">Updated just now</text>
+    <text x="508" y="278" class="label">Cash-flow &amp; buffer notes</text>
+    <circle cx="516" cy="300" r="3" fill="#34D399"/><text x="528" y="304" class="small">EMI adds ₹5,800/month for 12 months.</text>
+    <circle cx="516" cy="321" r="3" fill="#34D399"/><text x="528" y="325" class="small">Keep at least ₹25,000 in your emergency buffer.</text>
+    <text x="508" y="354" class="label">Smart alternative</text>
+    <rect x="508" y="366" width="524" height="64" rx="9" fill="#FFFFFF" fill-opacity=".03" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text x="524" y="389" class="label">Wait one month, then add ₹10k to the down payment</text>
+    <text x="524" y="411" class="small">Lower EMI · Rebuild savings first</text>
+    <text x="508" y="453" class="small">Ask FinWise AI a follow-up</text>
+    <rect x="508" y="461" width="460" height="24" rx="7" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="520" y="478" style="font:400 10px 'Segoe UI',Arial,sans-serif;fill:#64748B">Ask about EMIs, savings, or trade-offs...</text>
+    <circle cx="1004" cy="473" r="12" fill="#34D399"/>
+    <text x="27" y="473" class="cardtitle">04  AI Advisor / Chat</text>
+  </g>
+
+  <!-- Profile -->
+  <g transform="translate(40 1155)">
+    <use href="#shell"/>
+    <rect x="480" y="60" width="580" height="430" rx="14" fill="#0D1625" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="508" y="94" class="title" font-size="20">Profile &amp; History</text>
+    <rect x="508" y="112" width="524" height="57" rx="10" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <circle cx="536" cy="140" r="17" fill="#123B34"/>
+    <text x="536" y="145" text-anchor="middle" style="font:600 13px 'Segoe UI',Arial,sans-serif;fill:#6EE7B7">A</text>
+    <text x="565" y="137" class="label">Alex Morgan</text>
+    <text x="565" y="155" class="small">alex@example.com · Verified Google Account</text>
+    <text x="508" y="195" class="label">Currency &amp; baseline</text>
+    <rect x="888" y="179" width="144" height="31" rx="8" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <rect x="892" y="182" width="67" height="25" rx="6" fill="#1E293B"/>
+    <text x="908" y="199" class="small" fill="#F8FAFC">₹ INR</text><text x="972" y="199" class="small">$ USD</text>
+    <g transform="translate(508 224)">
+      <rect width="250" height="57" rx="9" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="14" y="21" class="small">Monthly income / allowance</text><text x="14" y="44" class="mono">₹42,000</text>
+    </g>
+    <g transform="translate(774 224)">
+      <rect width="258" height="57" rx="9" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="14" y="21" class="small">Irregular / freelance avg</text><text x="14" y="44" class="mono">₹4,000</text>
+    </g>
+    <g transform="translate(508 291)">
+      <rect width="250" height="57" rx="9" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="14" y="21" class="small">Current savings buffer</text><text x="14" y="44" class="mono">₹1,20,000</text>
+    </g>
+    <g transform="translate(774 291)">
+      <rect width="258" height="57" rx="9" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="14" y="21" class="small">Emergency goal</text><text x="14" y="44" class="mono">6 months</text>
+    </g>
+    <path d="M508 366H1032" class="line"/>
+    <text x="508" y="390" class="label">Simulation history</text><text x="1032" y="390" text-anchor="end" class="small">3 saved</text>
+    <rect x="508" y="402" width="524" height="38" rx="8" fill="#090E1A" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="522" y="426" class="label">New laptop · ₹84,000</text><text x="890" y="426" class="small">Min ₹36k</text><text x="1016" y="426" text-anchor="end" style="font:600 13px 'Segoe UI',Arial,sans-serif;fill:#6EE7B7">82/100</text>
+    <text x="27" y="473" class="cardtitle">05  Profile / Financial Baseline</text>
+  </g>
+
+  <!-- Sign-in -->
+  <g transform="translate(1140 1155)">
+    <use href="#shell"/>
+    <rect x="1" y="60" width="1058" height="429" fill="#030712" fill-opacity=".52"/>
+    <circle cx="300" cy="295" r="105" fill="#10B981" opacity=".09" filter="url(#glow)"/>
+    <path d="M170 395L215 381L260 395L215 409ZM340 365L385 351L430 365L385 379ZM500 389L545 375L590 389L545 403Z" fill="#059669" opacity=".65"/>
+    <rect x="295" y="115" width="470" height="330" rx="17" fill="#0D1424" stroke="#FFFFFF" stroke-opacity=".15"/>
+    <text x="326" y="153" style="font:600 12px 'Segoe UI',Arial,sans-serif;fill:#34D399">FinWise AI · 3D Financial Observatory</text>
+    <text x="326" y="190" style="font:600 24px 'Segoe UI',Arial,sans-serif;fill:#F8FAFC">Sign in to your financial</text>
+    <text x="326" y="220" style="font:600 24px 'Segoe UI',Arial,sans-serif;fill:#F8FAFC">workspace</text>
+    <text x="326" y="253" class="small">Simulate EMIs, subscriptions, and 12-month cash flow</text>
+    <text x="326" y="273" class="small">with private cloud sync for your financial profile.</text>
+    <rect x="326" y="296" width="408" height="51" rx="9" fill="#34D399"/>
+    <circle cx="478" cy="321" r="9" fill="#FFFFFF"/>
+    <text x="498" y="326" style="font:600 14px 'Segoe UI',Arial,sans-serif;fill:#06251B">Continue with Google</text>
+    <path d="M326 371H734" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <path d="M331 389L337 395L348 382" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="359" y="393" class="small">Your data stays private to your verified account.</text>
+    <text x="27" y="473" class="cardtitle">06  Sign-in / Secure Access</text>
+  </g>
+</svg>
